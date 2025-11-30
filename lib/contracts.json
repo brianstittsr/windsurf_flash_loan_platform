@@ -1,0 +1,12 @@
+{
+  "sepolia": {
+    "FlashLoanExecutor": {
+      "network": "sepolia",
+      "contractAddress": "0x65C8e3300599242CEFaaa62058c0Aecc05c30D73",
+      "deployer": "0x8EbD92f05667DC60F55dd66C789F1a28A0a5ff3F",
+      "poolAddressProvider": "0x012bAC54348C0E635dCAc9D5FB99f06F24136C9A",
+      "deployedAt": "2025-11-30T17:11:24.921Z",
+      "blockNumber": 9739958
+    }
+  }
+}

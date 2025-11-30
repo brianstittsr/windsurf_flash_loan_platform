@@ -9,6 +9,8 @@ import { WagmiProvider } from "wagmi";
 
 import { Toaster } from "@/components/Toaster";
 import { wagmiConfig } from "@/wagmi";
+import { AdminProvider } from "@/contexts/AdminContext";
+
 export interface ProviderProps {
   children: ReactNode;
   value?: typeof defaultSystem;
@@ -32,7 +34,11 @@ export function Providers({ children, value = defaultSystem }: Readonly<Provider
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
         <WagmiProvider config={wagmiConfig}>
           <QueryClientProvider client={queryClient}>
-            <RainbowKitProvider appInfo={appInfo}>{children}</RainbowKitProvider>
+            <RainbowKitProvider appInfo={appInfo}>
+              <AdminProvider>
+                {children}
+              </AdminProvider>
+            </RainbowKitProvider>
             <Toaster />
           </QueryClientProvider>
         </WagmiProvider>

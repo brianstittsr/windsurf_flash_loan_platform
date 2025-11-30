@@ -7,6 +7,7 @@ import {
   rabbyWallet,
   rainbowWallet,
   safeWallet,
+  trustWallet,
   walletConnectWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 import type { Transport } from "viem";
@@ -47,6 +48,7 @@ const connectors = connectorsForWallets(
       groupName: "Recommended",
       wallets: [
         metaMaskWallet,
+        trustWallet,
         rainbowWallet,
         walletConnectWallet,
         ledgerWallet,
@@ -57,24 +59,27 @@ const connectors = connectorsForWallets(
       ],
     },
   ],
-  { appName: "Next-Web3-Boilerplate", projectId: walletConnectProjectId },
+  { appName: "Flash Loan Platform", projectId: walletConnectProjectId },
 );
 
 // Fix missing icons
 const customLinea = { ...linea, iconUrl: linea_logo.src };
 const customLineaTestnet = { ...lineaTestnet, iconUrl: lineaTesnet_logo.src };
 
+// Alchemy API key for enhanced RPC
+const alchemyApiKey = process.env.NEXT_PUBLIC_ALCHEMY_API_KEY;
+
 const transports: Record<number, Transport> = {
-  [mainnet.id]: http(),
-  [sepolia.id]: http(),
+  [mainnet.id]: http(alchemyApiKey ? `https://eth-mainnet.g.alchemy.com/v2/${alchemyApiKey}` : undefined),
+  [sepolia.id]: http(alchemyApiKey ? `https://eth-sepolia.g.alchemy.com/v2/${alchemyApiKey}` : undefined),
   [arbitrum.id]: http(),
   [arbitrumGoerli.id]: http(),
   [optimism.id]: http(),
   [optimismGoerli.id]: http(),
   [base.id]: http(),
   [baseGoerli.id]: http(),
-  [polygon.id]: http(),
-  [polygonMumbai.id]: http(),
+  [polygon.id]: http(alchemyApiKey ? `https://polygon-mainnet.g.alchemy.com/v2/${alchemyApiKey}` : undefined),
+  [polygonMumbai.id]: http(alchemyApiKey ? `https://polygon-mumbai.g.alchemy.com/v2/${alchemyApiKey}` : undefined),
   [avalanche.id]: http(),
   [avalancheFuji.id]: http(),
   [linea.id]: http(),
